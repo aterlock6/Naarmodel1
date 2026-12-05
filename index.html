@@ -1,0 +1,72 @@
+{% extends "base.html" %}{% block title %}NAAR — Dashboard{% endblock %}{% block content %}
+<section class="welcome">
+    <div>
+        <p class="kicker">----KATHMANDU VALLEY---COMMUNITY REPORTS----
+        </p>
+        <h1>Problems in Kathmandu Valley
+            <br>
+            <em>Check them out
+            </em>
+        </h1>
+        <p class="sub">A website to see problems reported by people inside Kathmandu valley.
+        </p>
+    </div>
+    <form class="search">
+        <input name="q" value="{{search_query}}" placeholder="Search districts">
+        <button>Search
+        </button>
+    </form>
+</section>
+<div class="layout">
+    <section>
+        <p class="kicker">CHOOSE YOUR DISTRICT
+        </p>
+        <h2>Districts
+        </h2>
+        <div class="districts">{% for d in districts %}
+            <a class="district" href="{{url_for('district_page',slug=d.slug)}}">
+                <b>{{d.name}}
+                </b>
+                <small>{{d.count}} submitted {{'problem' if d.count==1 else 'problems'}}
+                </small>
+                </a>
+                {% else %}<p>No district found.
+                </p>
+                {% endfor %}</div>
+<p class="kicker recent-title">LATEST NEWS FROM THE COMMUNITY
+</p>
+<h2>Recently added Reports.
+</h2>
+{% for r in recent %}<a class="recent" href="{{url_for('district_page',slug=r.district)}}">
+    <span>
+        <b>{{r.title}}
+        </b>
+        <small>{{r.district_name}}{% if r.location %} · {{r.location}}{% endif %}
+        </small>
+    </span></a>
+    {% else %}
+    <p class="muted">Problems have not been submitted by anyone.
+    </p>
+    {% endfor %}</section>
+<aside class="dashboard">
+    <p class="kicker">---KEYWORD RANKING---
+    </p>
+    <h2>Problem Leaderboard
+    </h2>
+    <p class="muted">Repeated problems in an area appear at the top and the ranking updates when reports are added.
+    </p>
+    {% if keywords %}<ol>
+        {% for word,count in keywords %}
+        <li>
+            <span>{{word|title}}
+            </span>
+            <b>{{count}}
+            </b>
+        </li>{% endfor %}
+    </ol>
+    {% else %}<p class="muted">People have not submitted any problems yet.
+    </p>
+    {% endif %}<small class="footnote">Based on submitted reports only
+    </small>
+</aside>
+</div>{% endblock %}

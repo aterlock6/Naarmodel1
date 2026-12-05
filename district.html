@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% block title %}Problems of {{district.name}} — NAAR{% endblock %}{% block content %}
+<a class="back" href="{{url_for('home')}}">← All districts
+</a>
+<div class="layout">
+    <section>
+        <p class="kicker">DISTRICT REPORTS</p>
+        <h1>Problems of 
+            <em>{{district.name}}
+            </em>
+        </h1>
+        <p class="sub">Problems manually submitted by people in this district.
+        </p>
+{% for r in reports %}<article class="problem">
+    {% if r.image %}<img src="{{url_for('static',filename=r.image)}}" alt="{{r.title}}">{% endif %}
+    <div>
+        <h2>{{r.title}}</h2>
+        <p>{{r.description}}</p>
+        <small>{% if r.location %}{{r.location}}{% endif %}{% if r.report_date %} · {{r.report_date}}{% endif %}</small>
+    </div>
+</article>
+{% else %}<div class="empty">
+    <h2>No problems reported yet</h2>
+    <p>Submitted reports for {{district.name}} will appear here.
+    </p>
+</div>
+{% endfor %}</section>
+<aside class="dashboard">
+    <p class="kicker">ALL DISTRICTS</p>
+    <h2>Top keywords</h2>
+    <p class="muted">Most repeated words across submitted reports.
+    </p>
+    {% if keywords %}<ol>{% for word,count in keywords %}
+        <li>
+            <span>{{word|title}}</span>
+            <b>{{count}}</b>
+        </li>
+        {% endfor %}</ol>
+        {% else %}<p class="muted">No keywords yet.
+        </p>
+        {% endif %}</aside>
+    </div>{% endblock %}
