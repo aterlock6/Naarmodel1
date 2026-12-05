@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block content %}
+<section class="formbox wide">
+    <a class="back" href="{{url_for('admin_page')}}"> Admin
+    </a>
+    <p class="kicker">COMMUNITY REPORT
+    </p>
+    <h1>{{heading}}
+    </h1>
+    <form method="post" enctype="multipart/form-data" class="form">
+<label>District
+    <select name="district" required>{% for s,n in [('kathmandu','Kathmandu'),('lalitpur','Lalitpur'),('bhaktapur','Bhaktapur')] %}
+        <option value="{{s}}" {% if report.get('district')==s %}selected{% endif %}>{{n}}
+        </option>
+        {% endfor %}</select>
+    </label>
+<label>Problem title
+    <input name="title" value="{{report.get('title','')}}" required placeholder="Short title">
+</label>
+<label>Description
+    <textarea name="description" rows="5" required placeholder="Describe the problem clearly"
+    >{{report.get('description','')}}
+</textarea>
+</label>
+<label>Location
+    <input name="location" value="{{report.get('location','')}}" placeholder="Neighbourhood or area">
+</label>
+<label>Date
+    <input type="date" name="report_date" value="{{report.get('report_date') or ''}}">
+</label>
+<label>Photo (If you have one)
+    <input type="file" name="image" accept=".png,.jpg,.jpeg,.webp">
+</label>{% if current_image %}
+<small>Current photo: {{current_image}}
+</small>
+{% endif %}<button>Save problem
+</button>
+</form>
+</section>{% endblock %}
