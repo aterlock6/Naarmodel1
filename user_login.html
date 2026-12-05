@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Login — NAAR{% endblock %}
+
+{% block content %}
+<section class="welcome">
+    <div>
+        <h1>Login to NAAR</h1>
+        <p class="sub">Sign in with your Google account to continue.</p>
+
+        <a href="{{ url_for('google_login') }}">
+            Login with Google
+        </a>
+    </div>
+</section>
+{% endblock %}
